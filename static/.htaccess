@@ -19,6 +19,11 @@ ErrorDocument 404 /404.html
 # Redirect Wordpress RSS feed URL to Hugo RSS feed URL
 # RedirectMatch 301 (?i)^/feed/?(index.xml)?$ https://www.REPLACEME.xyz/index.xml
 
+# MIME type missing on some servers (WebP images from Hugo)
+<IfModule mod_mime.c>
+	AddType image/webp .webp
+</IfModule>
+
 # HSTS
 Header set Strict-Transport-Security "max-age=31536000"
 # Block site from being framed with X-Frame-Options and CSP
@@ -93,6 +98,7 @@ SetOutputFilter DEFLATE
 	ExpiresByType image/bmp                           "access plus 1 year"
 	ExpiresByType image/tiff                          "access plus 1 year"
 	ExpiresByType image/svg+xml                       "access plus 1 year"
+	ExpiresByType image/webp                          "access plus 1 year"
 	ExpiresByType image/vnd.microsoft.icon            "access plus 1 year"
 	
 	# ICONS
