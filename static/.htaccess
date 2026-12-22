@@ -16,6 +16,7 @@ RewriteEngine On
 # RewriteRule (.*) https://www.REPLACEME.xyz%{REQUEST_URI} [L,R=301]
 
 # Create 404 error page in /layouts
+# Some cPanel servers ignore this line and look for 404.shtml, which includes 404.html (see static/)
 ErrorDocument 404 /404.html
 
 # Redirect Wordpress RSS feed URL to Hugo RSS feed URL
