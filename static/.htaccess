@@ -1,8 +1,10 @@
 RewriteEngine On
 
 # If you migrate from wordpress this will keep your tags and categories working
-# RewriteRule ^tag/(.*)$ https://www.REPLACEME.xyz/tags/$1/ [R=301,L]
-# RewriteRule ^category/(.*)$ https://www.REPLACEME.xyz/categories/$1/ [R=301,L]
+# RewriteRule ^tag/?$ https://www.REPLACEME.xyz/tags/ [R=301,L]
+# RewriteRule ^tag/(.+?)/*$ https://www.REPLACEME.xyz/tags/$1/ [R=301,L]
+# RewriteRule ^category/?$ https://www.REPLACEME.xyz/categories/ [R=301,L]
+# RewriteRule ^category/(.+?)/*$ https://www.REPLACEME.xyz/categories/$1/ [R=301,L]
 
 # Migrate old content
 # RewriteRule ^my/old/(.*)$ https://www.REPLACEME.xyz/new/page/ [R=301,L]
@@ -28,9 +30,13 @@ ErrorDocument 404 /404.html
 Header set Strict-Transport-Security "max-age=31536000"
 # Block site from being framed with X-Frame-Options and CSP
 #Header set Content-Security-Policy "frame-ancestors 'self';"
-Header append X-Frame-Options: DENY
+Header set X-Frame-Options "SAMEORIGIN"
 # Prevent browsers from incorrectly detecting non-scripts as scripts
-Header append X-Content-Type-Options: nosniff
+Header set X-Content-Type-Options "nosniff"
+
+# Send only the origin to other sites, block unused browser features
+Header set Referrer-Policy "strict-origin-when-cross-origin"
+Header set Permissions-Policy "camera=(), microphone=(), geolocation=(), payment=()"
 # Content Security Policy
 # Don't implement the above policy yet; instead just report violations that would have occured
 #Header set Content-Security-Policy-Report-Only: "default-src https: 'unsafe-eval' 'unsafe-inline' data:; img-src * data:; object-src 'none'; frame-src 'self' *.google.de google.de *.google.com google.com; font-src * https: data:; frame-ancestors 'self';"
@@ -148,9 +154,5 @@ SetOutputFilter DEFLATE
 	ExpiresByType image/vnd.wap.wbmp                  "access plus 1 year"
 	ExpiresByType application/vnd.wap.wbxml           "access plus 1 year"
 	ExpiresByType application/smil                    "access plus 1 year"
-	
-	<IfModule mod_headers.c>
-		Header append Cache-Control "public"
-	</IfModule>
 	
 </IfModule>

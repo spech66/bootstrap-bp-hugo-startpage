@@ -1,5 +1,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="{{ with .Description }}{{ . }}{{ else }}{{ .Site.Params.description }}{{ end }}">
+{{- /* Description: front matter, else the start of the page's own text, else the site description */}}
+{{- $description := .Description -}}
+{{- if and (not $description) .IsPage }}{{ $description = .Summary | plainify | htmlUnescape | strings.TrimSpace | truncate 155 }}{{ end }}
+<meta name="description" content="{{ $description | default .Site.Params.description }}">
 <meta name="author" content="{{ with .Site.Params.author.name }}{{ . }}{{ else }}{{ range .Site.Params.Author }}{{ . }}{{ end }}{{ end }}">
 <link rel="canonical" href="{{ .Permalink }}">
 {{- if in (slice "taxonomy" "term") .Kind }}

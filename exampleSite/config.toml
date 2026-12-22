@@ -8,6 +8,9 @@ enableRobotsTXT = true
 pygmentsCodeFences = true
 canonifyurls = true
 
+# Single page site, no category and tag pages
+disableKinds = ["taxonomy", "term"]
+
 [pagination]
   pagerSize = 5
 
